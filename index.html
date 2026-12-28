@@ -100,7 +100,8 @@ var x = setInterval(function() {
 
 	document.getElementById("timer").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
 
-	toggleRed()
+	toggleRed("votingText");
+	toggleRed("timer");
 
 	if (distance < 0) {
 		clearInterval(x);
@@ -110,11 +111,11 @@ var x = setInterval(function() {
 
 // toggle between black and red
 function toggleRed(text) {
-	if (document.getElementById("votingText").style.color == "red") {
-		document.getElementById("votingText").style.color = "black";
+	if (document.getElementById(text).style.color == "red") {
+		document.getElementById(text).style.color = "black";
 	}
 	else {
-		document.getElementById("votingText").style.color = "red";
+		document.getElementById(text).style.color = "red";
 	}
 }
 
