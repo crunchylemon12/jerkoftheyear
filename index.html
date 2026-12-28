@@ -141,7 +141,9 @@ function switchSong() {
 	if (!endMusic) {
 		audio.src = "bgmusicend.mp3";
 		audio.load();
-		// audio.play();
+		audio.play().catch(function(e) {
+			console.log("pee");
+		});
 		endMusic = true;
 	}
 }
