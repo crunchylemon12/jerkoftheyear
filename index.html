@@ -111,8 +111,9 @@ var x = setInterval(function() {
 	if (distance < 0) {
 		clearInterval(x);
 		document.getElementById("timer").innerHTML = "Vote starting soon... join discord now!!";
+		document.getElementById("timer").style.color = "green";
 	}
-	else {
+	else if (distance < 86400000) {
 		// toggleRed("votingText");
 		toggleRed("timer");
 	}
