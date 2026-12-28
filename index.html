@@ -106,13 +106,13 @@ var x = setInterval(function() {
 
 	document.getElementById("timer").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
 
-	
+	console.log(distance);
 
 	if (distance < 0) {
 		clearInterval(x);
 		document.getElementById("timer").innerHTML = "Vote starting soon... join discord now!!";
 	}
-	else if (distance < 86401) {
+	else {
 		// toggleRed("votingText");
 		toggleRed("timer");
 	}
