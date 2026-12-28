@@ -61,7 +61,7 @@ h3 {
 <br>2022: Katie(?)
 <br>2021: Jared/Gavin </h3>
 
-<audio controls autoplay muted loop>
+<audio id="bgMusic" controls autoplay muted loop>
     <source src="bgmusic.mp3" type="audio/mpeg">
     Your browser does not support the audio element.
 </audio>
@@ -93,6 +93,10 @@ h3 {
 // time set using https://www.w3schools.com/howto/howto_js_countdown.asp
 var jotyDate = new Date("Dec 28, 2026 22:30:00").getTime();
 
+// audio for switching on last day
+var audio = document.getElementById("bgMusic");
+var endMusic = false;
+
 // updating time
 var x = setInterval(function() {
 	var now = new Date().getTime();
@@ -112,10 +116,12 @@ var x = setInterval(function() {
 		clearInterval(x);
 		document.getElementById("timer").innerHTML = "Vote starting soon... join discord now!!";
 		document.getElementById("timer").style.color = "green";
+		switchSong();
 	}
 	else if (distance < 86400000) {
 		// toggleRed("votingText");
 		audio.src = "bgmusicend.mp3";
+		switchSong();
 		toggleRed("timer");
 	}
 }, 1000);
@@ -127,6 +133,16 @@ function toggleRed(text) {
 	}
 	else {
 		document.getElementById(text).style.color = "red";
+	}
+}
+
+// switching song on last day
+function switchSong() {
+	if (!endMusic) {
+		audio.src = "bgmusicend.mp3";
+		audio.load();
+		audio.play();
+		endMusic = true;
 	}
 }
 
