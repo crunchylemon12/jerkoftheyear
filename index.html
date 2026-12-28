@@ -116,13 +116,15 @@ var x = setInterval(function() {
 		clearInterval(x);
 		document.getElementById("timer").innerHTML = "Vote starting soon... join discord now!!";
 		document.getElementById("timer").style.color = "green";
-		switchSong();
+		if (!endMusic) {	switchSong();	}
+		
 	}
 	else if (distance < 86400000) {
 		// toggleRed("votingText");
 		audio.src = "bgmusicend.mp3";
 		switchSong();
 		toggleRed("timer");
+		if (!endMusic) {	switchSong();	}
 	}
 }, 1000);
 
@@ -138,15 +140,12 @@ function toggleRed(text) {
 
 // switching song on last day
 function switchSong() {
-	if (!endMusic) {
-		audio.src = "bgmusicend.mp3";
-		audio.load();
-		endMusic = true;
-		audio.play().catch(function(e) {
-			console.log("pee");
-		});
-		
-	}
+	audio.src = "bgmusicend.mp3";
+	audio.load();
+	endMusic = true;
+	audio.play().catch(function(e) {
+		console.log("pee");
+	});
 }
 
 
