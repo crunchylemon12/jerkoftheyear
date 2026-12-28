@@ -141,10 +141,11 @@ function switchSong() {
 	if (!endMusic) {
 		audio.src = "bgmusicend.mp3";
 		audio.load();
+		endMusic = true;
 		audio.play().catch(function(e) {
 			console.log("pee");
 		});
-		endMusic = true;
+		
 	}
 }
 
