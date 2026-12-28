@@ -41,7 +41,7 @@ body {
 
 
 <!-- <img src="jerk.jpg" alt="Jerk of the year 2025: Cole" style="max-width: 937px; width: 100%; height: auto;"> -->
-<h1> Voting starts Dec 27 at 10:45pm: </h1>
+<h1 id="votingText"> Voting starts Dec 28 at 10:30pm: </h1>
 <h1 id="timer">Loading...</h1> 
 
 <br>
@@ -85,7 +85,7 @@ body {
 
 <script>
 // time set using https://www.w3schools.com/howto/howto_js_countdown.asp
-var jotyDate = new Date("Dec 27, 2026 22:45:00").getTime();
+var jotyDate = new Date("Dec 28, 2026 22:30:00").getTime();
 
 // updating time
 var x = setInterval(function() {
@@ -100,13 +100,23 @@ var x = setInterval(function() {
 
 	document.getElementById("timer").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
 
+	toggleRed()
+
 	if (distance < 0) {
 		clearInterval(x);
-		document.getElementById("timer").innerHTML = "Vote starting soon...";
+		document.getElementById("timer").innerHTML = "Vote starting soon... join discord now!!";
 	}
 }, 1000);
 
-
+// toggle between black and red
+function toggleRed(text) {
+	if (document.getElementById("votingText").style.color == "red") {
+		document.getElementById("votingText").style.color = "black";
+	}
+	else {
+		document.getElementById("votingText").style.color = "red";
+	}
+}
 
 
 
